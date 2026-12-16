@@ -3,7 +3,7 @@ A simple website for decoding 4 band resistor without dmm, just add the colors a
 
 # how to use resisdecode
 
-using it is very simple, go to --- and pick you colors from the selectors, you will see the value appear! 
+using it is very simple, go to https://notforxelite.github.io/Resisdecode/ and pick you colors from the selectors, you will see the value appear! 
 
 # why I made it
 
