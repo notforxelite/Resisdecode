@@ -23,6 +23,25 @@
       top: -2em;
     }
 
+    #controls {
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:14px;
+margin-bottom:1.5em;
+    }
+    select{
+font-size:18px;
+padding:12px 16px;
+min-width:150px;
+background:black;
+color:white;
+width:170px;
+border-radius:12px;
+cursor:pointer;
+transition:all 0.2s;
+    }
+
     .bands {
       position: absolute;
       height: 4.4em;
@@ -48,8 +67,8 @@
     </div>
   </div>
   <hr>
-
-  <select id="color1">
+  <div id="controls">
+<select id="color1">
     <option value="black">Black</option>
     <option value="brown">Brown</option>
     <option value="red">Red</option>
@@ -61,7 +80,6 @@
     <option value="gray">Grey</option>
     <option value="white">White</option>
   </select>
-  <br>
 
   <select id="color2">
     <option value="black">Black</option>
@@ -75,7 +93,6 @@
     <option value="gray">Grey</option>
     <option value="white">White</option>
   </select>
-  <br>
 
   <select id="color3">
     <option value="black">Black</option>
@@ -91,7 +108,6 @@
     <option value="gold">Gold (×0.1)</option>
     <option value="silver">Silver (×0.01)</option>
   </select>
-  <br>
 
   <select id="color4">
     <option value="gold" selected>Gold ±5%</option>
@@ -103,7 +119,8 @@
     <option value="violet">Violet ±0.1%</option>
     <option value="gray">Grey ±0.05%</option>
   </select>
-  <br>
+  </div>
+  <hr>
 
   <b>THE RESISTOR VALUE: <i id="val">---</i> OHMS!</b>
   <hr>
