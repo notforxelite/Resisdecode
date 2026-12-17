@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
+body {
+	  background: #000;
+	    color: white;
+}
     #resistor {
       font-size: clamp(14px, 4vw, 26px);
       width: 18.75em;
@@ -24,22 +28,40 @@
     }
 
     #controls {
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:14px;
-margin-bottom:1.5em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 1.5em;
     }
-    select{
-font-size:18px;
-padding:12px 16px;
-min-width:150px;
-background:black;
-color:white;
-width:170px;
-border-radius:12px;
-cursor:pointer;
-transition:all 0.2s;
+
+    select {
+      font-size: 18px;
+      padding: 12px 16px;
+      min-width: 150px;
+      background: black;
+      color: white;
+      width: 170px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    @media (hover: hover) {
+	select:hover {
+	border-color: white;
+	transform: translateY(-3px);
+	box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.8);
+ }
+    }
+    
+
+    select:active {
+      transform: translateY(0);
+    }
+
+    select:focus {
+      outline: 3px solid white;
     }
 
     .bands {
@@ -50,21 +72,7 @@ transition:all 0.2s;
       background: black;
       box-shadow: 0 0 0 0.08em rgba(255, 255, 255, 0.35);
     }
-    @media (hover:hover)
-    {
-    select:hover {
-border-color:#5eead4;
-background:#235048;
-transform:translateY(-3px);
-box-shadow:0px 6px 14px rgba(0,0,0,0.5);
-    }
-    }
-    select:active{
-	    transform:translateY(0);
-    }
-    select:focus{
-	    outline:3px solid #5eead4;
-    }
+
     #b1 { left: 2.2em; }
     #b2 { left: 4.1em; }
     #b3 { left: 5.9em; }
@@ -81,58 +89,59 @@ box-shadow:0px 6px 14px rgba(0,0,0,0.5);
     </div>
   </div>
   <hr>
+
   <div id="controls">
-<select id="color1">
-    <option value="black">Black</option>
-    <option value="brown">Brown</option>
-    <option value="red">Red</option>
-    <option value="orange">Orange</option>
-    <option value="yellow">Yellow</option>
-    <option value="green">Green</option>
-    <option value="blue">Blue</option>
-    <option value="violet">Violet</option>
-    <option value="gray">Grey</option>
-    <option value="white">White</option>
-  </select>
+    <select id="color1">
+      <option value="black">Black</option>
+      <option value="brown">Brown</option>
+      <option value="red">Red</option>
+      <option value="orange">Orange</option>
+      <option value="yellow">Yellow</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+      <option value="violet">Violet</option>
+      <option value="gray">Grey</option>
+      <option value="white">White</option>
+    </select>
 
-  <select id="color2">
-    <option value="black">Black</option>
-    <option value="brown">Brown</option>
-    <option value="red">Red</option>
-    <option value="orange">Orange</option>
-    <option value="yellow">Yellow</option>
-    <option value="green">Green</option>
-    <option value="blue">Blue</option>
-    <option value="violet">Violet</option>
-    <option value="gray">Grey</option>
-    <option value="white">White</option>
-  </select>
+    <select id="color2">
+      <option value="black">Black</option>
+      <option value="brown">Brown</option>
+      <option value="red">Red</option>
+      <option value="orange">Orange</option>
+      <option value="yellow">Yellow</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+      <option value="violet">Violet</option>
+      <option value="gray">Grey</option>
+      <option value="white">White</option>
+    </select>
 
-  <select id="color3">
-    <option value="black">Black</option>
-    <option value="brown">Brown</option>
-    <option value="red">Red</option>
-    <option value="orange">Orange</option>
-    <option value="yellow">Yellow</option>
-    <option value="green">Green</option>
-    <option value="blue">Blue</option>
-    <option value="violet">Violet</option>
-    <option value="gray">Grey</option>
-    <option value="white">White</option>
-    <option value="gold">Gold (×0.1)</option>
-    <option value="silver">Silver (×0.01)</option>
-  </select>
+    <select id="color3">
+      <option value="black">Black</option>
+      <option value="brown">Brown</option>
+      <option value="red">Red</option>
+      <option value="orange">Orange</option>
+      <option value="yellow">Yellow</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+      <option value="violet">Violet</option>
+      <option value="gray">Grey</option>
+      <option value="white">White</option>
+      <option value="gold">Gold (×0.1)</option>
+      <option value="silver">Silver (×0.01)</option>
+    </select>
 
-  <select id="color4">
-    <option value="gold" selected>Gold ±5%</option>
-    <option value="silver">Silver ±10%</option>
-    <option value="brown">Brown ±1%</option>
-    <option value="red">Red ±2%</option>
-    <option value="green">Green ±0.5%</option>
-    <option value="blue">Blue ±0.25%</option>
-    <option value="violet">Violet ±0.1%</option>
-    <option value="gray">Grey ±0.05%</option>
-  </select>
+    <select id="color4">
+      <option value="gold" selected>Gold ±5%</option>
+      <option value="silver">Silver ±10%</option>
+      <option value="brown">Brown ±1%</option>
+      <option value="red">Red ±2%</option>
+      <option value="green">Green ±0.5%</option>
+      <option value="blue">Blue ±0.25%</option>
+      <option value="violet">Violet ±0.1%</option>
+      <option value="gray">Grey ±0.05%</option>
+    </select>
   </div>
   <hr>
 
