@@ -1,33 +1,48 @@
 # RESISDECODE
-a simple website made with html,css,js to help you when you don't have a dmm and need to measure a 4 band resistor, just pick the colors and get the ohms value right there!
+
+A simple website made with HTML, CSS and JS to help you when you don't have a DMM and need to measure a 4 band resistor. Just pick the colors and get the ohms value right there
 
 # Features
-1. color is picked from html <select>.
-2. the selectors have hover effects
-3. snow white glow on the selectors
-4. selectors have all colors
-5. you also get the tolarence
-6. optimised ui for desktop
-7. layout can change according to display size
-8. selecting a selector adds a white border to selector
-9. you gets k/m/g ohms value
-10. the resistor also changes according to selectors
 
-# Setup - How to download and update the project
+1. Colors are picked from HTML `<select>` .
+2. Dropdowns have hover effects with a snow white glow
+3. Dropdowns have all the colors, including gold and silver
+4. You also get the tolerance from the band 4
+5. Optimized UI for desktop
+6. Selecting a dropdown adds a white border to it
+7. You get the value in k/M/G ohms
+8. The resistor changes with the selected colors
+9. the ui changes according to your display size
+10. works on phones too, the resistor becomes smaller
+
+# Setup
+
+Download the project from this link: `git clone https://github.com/notforxelite/Resisdecode.git`
+
+Open `index.html` in browser.
+
+Update it later with `git pull`.
 
 # My Idea
-I had many resistors non sorted, to check them i had mesure them each one at a time, but my dmm wasn't automatic and i had to measure each with ohms/k ohm/m ohms/g ohms/, so i made this website, i just pick the colors and sort them in their assorted boxes, it saved my times
+
+I had many unsorted resistors. To check them I had to measure each one at a time, but my DMM wasn't automatic, so I had to switch between ohms, k ohms, M ohms and G ohms for each one. So I made this website. I just pick the colors and sort them into their boxes. It saved me a lot of time.
 
 # AI Usage
-used antigravity cli for the javascript part, it made the js
+
+I used the antigravity CLI for the JavaScript part, it made the JS.
 
 # Struggles
-the hardest part of this whole project was the hover effects, i have changed colors many time, and thought something is wrong because it wasn't working, then realised i had forgotten a semicolon after the colors, debugging this took like half hours, as I use vim editor
+
+The hardest part of this project was the hover effects. I changed colors many times and thought something was wrong because it wasn't working. Then I realised I had forgotten a semicolon after the colors. Debugging took about half an hour, as I use the Vim editor.
+
 # Demo
-here is the demo website: 
-it's deployed and is live.
+
+Live demo Link is at: https://notforxelite.github.io/Resisdecode/
 
 # Images
 
+![Screenshot of Resisdecode](screenshot.png)
+
 # Thank you
-thanks for reviewing my project, have a great time byee :D
+
+Thanks for reviewing my project, have a great time byee :D
