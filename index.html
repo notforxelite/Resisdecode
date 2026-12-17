@@ -1,142 +1,161 @@
 <!DOCTYPE html>
 <html>
-	<head>
-		<meta charset="UTF-8">
-		  <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-#resistor{
-font-size:clamp(14px,4vw,26px);
-width:18.75em;
-height:0.3em;
-background:gray;
-margin:6em auto;
-position:relative;
-}
-#body{
-	width:11.25em;
-	height:4.4em;
-	background:tan;
-	border-radius:1.9em;
-	position:absolute;
-	left:3.75em;
-	top:-2em;
-}
-			.bands{
-				position:absolute;
-				height:4.4em;
-				width:0.8em;
-				top:0;
-				background:black;
-			}
-			#b1{left:2.2em; background:red;}
-			#b2{left:4.1em; background:black;}
-			#b3{left:5.9em; background:violet;}
-			#b4{left:9.1em; background:gold;}
-</style>
-	</head>
-	<body>
-		<div id="resistor">
-			<div id="body">
-				<div class="bands" id="b1"></div>
-				<div class="bands" id="b2"></div>
-				<div class="bands" id="b3"></div>
-				<div class="bands" id="b4"></div>
-			</div>	
-		</div>
-		<hr>
-		<select id="color1">
-			    <option value="black">Black</option>
-		            <option value="brown">Brown</option>
-		            <option value="red">Red</option>
-                            <option value="orange">Orange</option>
-                            <option value="yellow">Yellow</option>
-                            <option value="green">Green</option>
-   	                    <option value="blue">Blue</option>
-                            <option value="violet">Violet</option>
-			    <option value="gray">Grey</option>
-			    <option value="white">White</option>
-		</select>
-		<br>
-		<select id="color2">                                                                      <option value="black">Black</option>                                          <option value="brown">Brown</option>
-			                            <option value="red">Red</option>                                              <option value="orange">Orange</option>
-						                                <option value="yellow">Yellow</option>
-										                            <option value="green">Green</option>
-													                                <option value="blue">Blue</option>
-																	                            <option value="violet">Violet</option>
-																				                                <option value="gray">Grey</option>
-																								                            <option value="white">White</option>                              </select>
-		<br>
-		<select id="color3">
-			                            <option value="black">Black</option>
-						                                <option value="brown">Brown</option>
-										                            <option value="red">Red</option>
-													                                <option value="orange">Orange</option>
-																	                            <option value="yellow">Yellow</option>
-																				                                <option value="green">Green</option>                                                    <option value="blue">Blue</option>
-																								                            <option value="violet">Violet</option>
-																											                                <option value="gray">Grey</option>
-																															                            <option value="white">White</option>
-																																		                    </select>
-																																				                    <br>
-																																						    <select id="color4">
-																																							    <option value="gold" selected>Gold ±5%</option>
-																																								      <option value="silver">Silver ±10%</option>
-																																								        <option value="brown">Brown ±1%</option>
-																																									  <option value="red">Red ±2%</option>
-																																									    <option value="green">Green ±0.5%</option>
-																																									      <option value="blue">Blue ±0.25%</option>
-																																									        <option value="violet">Violet ±0.1%</option>
-																																										  <option value="gray">Grey ±0.05%</option>
-																																						    </select>
-																																																																									                <br>
-																																																																											<B>THE RESISTOR VALUE: <I id="val">---</I> OHMS!</B>
-																																																																											<hr>
-																																																																											<pre><i>creeperstarXelite :)</i></pre>
-		<script>
-			const digits = {
-				black: 0, brown: 1, red: 2, orange: 3, yellow: 4,
-				green: 5, blue: 6, violet: 7, gray: 8, white: 9
-			};
-			const multipliers = {
-				black: 1, brown: 10, red: 100, orange: 1e3, yellow: 1e4,
-				green: 1e5, blue: 1e6, violet: 1e7, gray: 1e8, white: 1e9,
-				gold: 0.1, silver: 0.01
-			};
-			const tolerances = {
-				gold: "±5%", silver: "±10%", brown: "±1%", red: "±2%",
-				green: "±0.5%", blue: "±0.25%", violet: "±0.1%", gray: "±0.05%"
-			};
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    #resistor {
+      font-size: clamp(14px, 4vw, 26px);
+      width: 18.75em;
+      height: 0.3em;
+      background: gray;
+      margin: 6em auto;
+      position: relative;
+    }
 
-			const c1 = document.getElementById("color1");
-			const c2 = document.getElementById("color2");
-			const c3 = document.getElementById("color3");
-			const c4 = document.getElementById("color4");
-			const b1 = document.getElementById("b1");
-			const b2 = document.getElementById("b2");
-			const b3 = document.getElementById("b3");
-			const b4 = document.getElementById("b4");
-			const val = document.getElementById("val");
+    #body {
+      width: 11.25em;
+      height: 4.4em;
+      background: tan;
+      border-radius: 1.9em;
+      position: absolute;
+      left: 3.75em;
+      top: -2em;
+    }
 
-			function formatOhms(ohms) {
-				if (ohms >= 1e9) return parseFloat((ohms / 1e9).toFixed(2)) + "G";
-				if (ohms >= 1e6) return parseFloat((ohms / 1e6).toFixed(2)) + "M";
-				if (ohms >= 1e3) return parseFloat((ohms / 1e3).toFixed(2)) + "k";
-				return parseFloat(ohms.toFixed(2)).toString();
-			}
+    .bands {
+      position: absolute;
+      height: 4.4em;
+      width: 0.8em;
+      top: 0;
+      background: black;
+      box-shadow: 0 0 0 0.08em rgba(255, 255, 255, 0.35);
+    }
 
-			function updateResistor() {
-				b1.style.background = c1.value;
-				b2.style.background = c2.value;
-				b3.style.background = c3.value;
-				b4.style.background = c4.value;
+    #b1 { left: 2.2em; }
+    #b2 { left: 4.1em; }
+    #b3 { left: 5.9em; }
+    #b4 { left: 9.1em; }
+  </style>
+</head>
+<body>
+  <div id="resistor">
+    <div id="body">
+      <div class="bands" id="b1"></div>
+      <div class="bands" id="b2"></div>
+      <div class="bands" id="b3"></div>
+      <div class="bands" id="b4"></div>
+    </div>
+  </div>
+  <hr>
 
-				const ohms = (digits[c1.value] * 10 + digits[c2.value]) * multipliers[c3.value];
-				const tol = tolerances[c4.value] || "";
-				val.textContent = formatOhms(ohms) + " " + tol;
-			}
+  <select id="color1">
+    <option value="black">Black</option>
+    <option value="brown">Brown</option>
+    <option value="red">Red</option>
+    <option value="orange">Orange</option>
+    <option value="yellow">Yellow</option>
+    <option value="green">Green</option>
+    <option value="blue">Blue</option>
+    <option value="violet">Violet</option>
+    <option value="gray">Grey</option>
+    <option value="white">White</option>
+  </select>
+  <br>
 
-			[c1, c2, c3, c4].forEach(el => el.addEventListener("change", updateResistor));
-			updateResistor();
-		</script>
-	</body>
+  <select id="color2">
+    <option value="black">Black</option>
+    <option value="brown">Brown</option>
+    <option value="red">Red</option>
+    <option value="orange">Orange</option>
+    <option value="yellow">Yellow</option>
+    <option value="green">Green</option>
+    <option value="blue">Blue</option>
+    <option value="violet">Violet</option>
+    <option value="gray">Grey</option>
+    <option value="white">White</option>
+  </select>
+  <br>
+
+  <select id="color3">
+    <option value="black">Black</option>
+    <option value="brown">Brown</option>
+    <option value="red">Red</option>
+    <option value="orange">Orange</option>
+    <option value="yellow">Yellow</option>
+    <option value="green">Green</option>
+    <option value="blue">Blue</option>
+    <option value="violet">Violet</option>
+    <option value="gray">Grey</option>
+    <option value="white">White</option>
+    <option value="gold">Gold (×0.1)</option>
+    <option value="silver">Silver (×0.01)</option>
+  </select>
+  <br>
+
+  <select id="color4">
+    <option value="gold" selected>Gold ±5%</option>
+    <option value="silver">Silver ±10%</option>
+    <option value="brown">Brown ±1%</option>
+    <option value="red">Red ±2%</option>
+    <option value="green">Green ±0.5%</option>
+    <option value="blue">Blue ±0.25%</option>
+    <option value="violet">Violet ±0.1%</option>
+    <option value="gray">Grey ±0.05%</option>
+  </select>
+  <br>
+
+  <b>THE RESISTOR VALUE: <i id="val">---</i> OHMS!</b>
+  <hr>
+  <pre><i>creeperstarXelite :)</i></pre>
+
+  <script>
+    const digits = {
+      black: 0, brown: 1, red: 2, orange: 3, yellow: 4,
+      green: 5, blue: 6, violet: 7, gray: 8, white: 9
+    };
+
+    const multipliers = {
+      black: 1, brown: 10, red: 100, orange: 1e3, yellow: 1e4,
+      green: 1e5, blue: 1e6, violet: 1e7, gray: 1e8, white: 1e9,
+      gold: 0.1, silver: 0.01
+    };
+
+    const tolerances = {
+      gold: "±5%", silver: "±10%", brown: "±1%", red: "±2%",
+      green: "±0.5%", blue: "±0.25%", violet: "±0.1%", gray: "±0.05%"
+    };
+
+    const c1 = document.getElementById("color1");
+    const c2 = document.getElementById("color2");
+    const c3 = document.getElementById("color3");
+    const c4 = document.getElementById("color4");
+    const b1 = document.getElementById("b1");
+    const b2 = document.getElementById("b2");
+    const b3 = document.getElementById("b3");
+    const b4 = document.getElementById("b4");
+    const val = document.getElementById("val");
+
+    function formatOhms(ohms) {
+      if (ohms >= 1e9) return parseFloat((ohms / 1e9).toFixed(2)) + "G";
+      if (ohms >= 1e6) return parseFloat((ohms / 1e6).toFixed(2)) + "M";
+      if (ohms >= 1e3) return parseFloat((ohms / 1e3).toFixed(2)) + "k";
+      return parseFloat(ohms.toFixed(2)).toString();
+    }
+
+    function updateResistor() {
+      b1.style.background = c1.value;
+      b2.style.background = c2.value;
+      b3.style.background = c3.value;
+      b4.style.background = c4.value;
+
+      const ohms = (digits[c1.value] * 10 + digits[c2.value]) * multipliers[c3.value];
+      const tol = tolerances[c4.value] || "";
+      val.textContent = formatOhms(ohms) + " " + tol;
+    }
+
+    [c1, c2, c3, c4].forEach(el => el.addEventListener("change", updateResistor));
+    updateResistor();
+  </script>
+</body>
 </html>
