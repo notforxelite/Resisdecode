@@ -1,19 +1,33 @@
-# Resisdecode
-A simple website for decoding 4 band resistor without dmm, just add the colors and get value! 
+# RESISDECODE
+a simple website made with html,css,js to help you when you don't have a dmm and need to measure a 4 band resistor, just pick the colors and get the ohms value right there!
 
-# how to use resisdecode
+# Features
+1. color is picked from html <select>.
+2. the selectors have hover effects
+3. snow white glow on the selectors
+4. selectors have all colors
+5. you also get the tolarence
+6. optimised ui for desktop
+7. layout can change according to display size
+8. selecting a selector adds a white border to selector
+9. you gets k/m/g ohms value
+10. the resistor also changes according to selectors
 
-using it is very simple, go to https://notforxelite.github.io/Resisdecode/ and pick you colors from the selectors, you will see the value appear! 
+# Setup - How to download and update the project
 
-# why I made it
+# My Idea
+I had many resistors non sorted, to check them i had mesure them each one at a time, but my dmm wasn't automatic and i had to measure each with ohms/k ohm/m ohms/g ohms/, so i made this website, i just pick the colors and sort them in their assorted boxes, it saved my times
 
-To test my html skills, and calculate my resistors when I don't have access to dmm
+# AI Usage
+used antigravity cli for the javascript part, it made the js
 
-# how I made it
+# Struggles
+the hardest part of this whole project was the hover effects, i have changed colors many time, and thought something is wrong because it wasn't working, then realised i had forgotten a semicolon after the colors, debugging this took like half hours, as I use vim editor
+# Demo
+here is the demo website: 
+it's deployed and is live.
 
-I made the html, and designed the css myself, for js I use antigravity cli
+# Images
 
-# how it decodes
-
-the colors are sorted with numbers from 0-9 (black is 0, brown is 1...)
-the first color is digit 1, second colour is digit 2 and the third colour is the multiplier, so it take digit one in tenth place and digit 2 in one's place and multiples with the multiplier. 
+# Thank you
+thanks for reviewing my project, have a great time byee :D
